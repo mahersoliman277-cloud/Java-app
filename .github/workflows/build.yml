@@ -63,7 +63,7 @@ jobs:
             -d "$BUILD_DIR/obj" \
             $(find "$BUILD_DIR/gen" "$PROJECT_DIR/src" -name "*.java")
 
-          d8 --output "$BUILD_DIR/apk" $(find "$BUILD_DIR/obj" -name "*.class")
+          d8 --lib "$ANDROID_JAR" --output "$BUILD_DIR/apk" $(find "$BUILD_DIR/obj" -name "*.class")
 
           aapt package -f \
             -S "$PROJECT_DIR/res" \
@@ -85,7 +85,6 @@ jobs:
 
           apksigner sign \
             --ks "$BUILD_DIR/debug.keystore" \
-            --ks-key-pass pass:android \
             --ks-pass pass:android \
             --out "$BUILD_DIR/app-debug.apk" \
             "$BUILD_DIR/aligned.apk"
